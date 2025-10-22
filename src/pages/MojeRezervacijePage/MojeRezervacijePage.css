@@ -1,0 +1,281 @@
+.moje-rezervacije-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.moje-rezervacije-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+  gap: 10px;
+}
+
+.moje-rezervacije-header h1 {
+  color: #2c3e50;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.nova-rezervacija-button,
+.logout-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.nova-rezervacija-button {
+  background-color: #3498db;
+  color: white;
+}
+
+.nova-rezervacija-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.logout-button {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.logout-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 4px solid #e74c3c;
+}
+
+.no-reservations {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin-top: 40px;
+}
+
+.no-reservations p {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  margin-bottom: 20px;
+}
+
+.start-booking-link {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #27ae60;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.start-booking-link:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+
+.rezervacije-list {
+  /* Changed minmax to allow wider cards, stretching up to the container's width */
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Increased min-width from 300px to 400px */
+  gap: 25px; 
+  display: grid; /* Ensure this is here, though it was in your original code */
+}
+
+.rezervacija-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rezervacija-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.rezervacija-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.rezervacija-header-card h2 {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.datum-kreiranja {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.rezervacija-details h3 {
+  color: #34495e;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.stavke-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.stavka-item {
+  background-color: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #3498db;
+}
+
+.stavka-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stavka-rb {
+  font-weight: 600;
+  color: #2c3e50;
+  /* Added max-width to ensure it doesn't push dates/price off-screen on smaller cards */
+  max-width: 60%; 
+  word-wrap: break-word; /* Allows long descriptions to break lines */
+}
+
+.stavka-dates {
+  color: #7f8c8d;
+  font-size: 0.95rem;
+  white-space: nowrap; /* Prevents dates from wrapping unless absolutely necessary */
+}
+
+.stavka-iznos {
+  font-weight: 700;
+  color: #27ae60;
+  font-size: 1.1rem;
+  white-space: nowrap; /* Prevents amount from wrapping */
+}
+
+.ukupan-iznos {
+  text-align: right;
+  padding: 15px;
+  background-color: #ecf0f1;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.ukupan-iznos strong {
+  font-size: 1.3rem;
+  color: #27ae60;
+}
+
+.cancel-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+@media (max-width: 768px) {
+  .moje-rezervacije-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .header-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nova-rezervacija-button,
+  .logout-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .rezervacija-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .stavka-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Adjust for smaller screens where a single column is preferred, but make it wider */
+  .rezervacije-list {
+    grid-template-columns: 1fr; /* Force a single column */
+  }
+
+  .rezervacija-card {
+    width: 95%; /* Adjust width to take up more space */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stavka-rb {
+    max-width: 100%; /* Allow room description to take full width on small screens */
+  }
+
+  .stavka-dates,
+  .stavka-iznos {
+    white-space: normal; /* Allow these to wrap on smaller screens if needed */
+  }
+}
+
+/* Added a media query for very large screens to make cards even wider */
+@media (min-width: 1024px) {
+    .rezervacije-list {
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); /* Even wider cards for larger screens */
+    }
+}

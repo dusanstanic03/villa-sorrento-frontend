@@ -1,0 +1,309 @@
+/* src/pages/SobaDashboard/SobaDashboard.css */
+
+/* Glavni kontejner za Admin Soba Dashboard */
+.admin-soba-dashboard-container { /* PREFIKSOVANO */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Header za Admin Soba Dashboard */
+.admin-soba-dashboard-header { /* PREFIKSOVANO */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-bottom: 1px solid #eee; 
+    gap: 10px;
+}
+
+.admin-soba-dashboard-header h1 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 2.2em;
+}
+
+.admin-soba-header-buttons { /* PREFIKSOVANO */
+    display: flex;
+    gap: 15px;
+}
+
+.admin-soba-back-button, /* PREFIKSOVANO */
+.admin-soba-add-room-button { /* PREFIKSOVANO */
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.admin-soba-back-button {
+    background-color: #3498db; /* Plava */
+    color: white;
+}
+
+.admin-soba-back-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.admin-soba-add-room-button {
+    background-color: #28a745; /* Zelena */
+    color: white;
+}
+
+.admin-soba-add-room-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Forma za dodavanje/izmenu sobe */
+.admin-soba-form-container { /* PREFIKSOVANO */
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    border: 1px solid #ddd;
+}
+
+.admin-soba-form-container h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.admin-soba-form-group { /* PREFIKSOVANO */
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-soba-form-group label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.admin-soba-form-group input[type="text"],
+.admin-soba-form-group input[type="number"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box; 
+}
+
+.admin-soba-checkbox-group { /* PREFIKSOVANO */
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-soba-checkbox-group input[type="checkbox"] {
+    width: auto; 
+    margin-right: 5px;
+}
+
+.admin-soba-form-actions { /* PREFIKSOVANO */
+    display: flex;
+    justify-content: flex-end; 
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.admin-soba-submit-button, /* PREFIKSOVANO */
+.admin-soba-cancel-button { /* PREFIKSOVANO */
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-soba-submit-button {
+    background-color: #007bff; /* Plava */
+    color: white;
+}
+
+.admin-soba-submit-button:hover {
+    background-color: #0056b3;
+}
+
+.admin-soba-cancel-button {
+    background-color: #6c757d; /* Siva */
+    color: white;
+}
+
+.admin-soba-cancel-button:hover {
+    background-color: #5a6268;
+}
+
+
+/* Lista soba - klase koje su potencijalno konflikne */
+.admin-soba-list { /* PREFIKSOVANO */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.admin-soba-card { /* PREFIKSOVANO */
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-soba-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-soba-image { /* PREFIKSOVANO */
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-soba-details { /* PREFIKSOVANO */
+    padding: 15px;
+}
+
+.admin-soba-details h3 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.admin-soba-details p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.admin-soba-details p strong {
+    color: #333;
+}
+
+.admin-soba-available { /* PREFIKSOVANO */
+    color: #28a745; /* Green */
+    font-weight: bold;
+}
+
+.admin-soba-unavailable { /* PREFIKSOVANO */
+    color: #dc3545; /* Red */
+    font-weight: bold;
+}
+
+/* Admin akcije za sobu */
+.admin-soba-actions { /* PREFIKSOVANO */
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end; 
+}
+
+.admin-soba-edit-button, /* PREFIKSOVANO */
+.admin-soba-delete-button { /* PREFIKSOVANO */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-soba-edit-button {
+    background-color: #ffc107; /* Žuta */
+}
+
+.admin-soba-edit-button:hover {
+    background-color: #e0a800;
+}
+
+.admin-soba-delete-button {
+    background-color: #dc3545; /* Crvena */
+}
+
+.admin-soba-delete-button:hover {
+    background-color: #c82333;
+}
+
+/* Responsivnost */
+@media (max-width: 768px) {
+    .admin-soba-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .admin-soba-header-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .admin-soba-back-button,
+    .admin-soba-add-room-button {
+        width: 100%;
+    }
+
+    .admin-soba-form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-soba-submit-button,
+    .admin-soba-cancel-button {
+        width: 100%;
+    }
+
+    .admin-soba-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-soba-edit-button,
+    .admin-soba-delete-button {
+        width: 100%;
+    }
+}
+
+/* Stilovi za greške - preuzeto iz SobePage.css (ali prefiksovano za sigurnost) */
+.admin-soba-error-message { /* PREFIKSOVANO */
+    color: #dc3545;
+    text-align: center;
+    font-size: 1.1em;
+    padding: 20px;
+    border: 1px solid #dc3545;
+    background-color: #f8d7da;
+    border-radius: 5px;
+    margin-top: 20px;
+}

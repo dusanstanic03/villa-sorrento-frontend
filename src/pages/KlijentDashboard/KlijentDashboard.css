@@ -1,0 +1,280 @@
+/* src/pages/KlijentDashboard/KlijentDashboard.css */
+
+.admin-klijent-dashboard-container {
+    max-width: 1000px; /* Malo uži kontejner nego za sobe */
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+.admin-klijent-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-bottom: 1px solid #eee; 
+    gap: 10px;
+}
+
+.admin-klijent-dashboard-header h1 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 2.2em;
+}
+
+.admin-klijent-header-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.admin-klijent-back-button,
+.admin-klijent-add-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.admin-klijent-back-button {
+    background-color: #3498db; /* Plava */
+    color: white;
+}
+
+.admin-klijent-back-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.admin-klijent-add-button {
+    background-color: #28a745; /* Zelena */
+    color: white;
+}
+
+.admin-klijent-add-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Forma za dodavanje/izmenu klijenta */
+.admin-klijent-form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    border: 1px solid #ddd;
+}
+
+.admin-klijent-form-container h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.admin-klijent-form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-klijent-form-group label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.admin-klijent-form-group input[type="text"],
+.admin-klijent-form-group input[type="password"],
+.admin-klijent-form-group select { /* Dodato za select polje */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box; 
+    background-color: #fff; /* Osiguraj belu pozadinu za select */
+}
+
+.admin-klijent-form-actions {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.admin-klijent-submit-button,
+.admin-klijent-cancel-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-klijent-submit-button {
+    background-color: #007bff; /* Plava */
+    color: white;
+}
+
+.admin-klijent-submit-button:hover {
+    background-color: #0056b3;
+}
+
+.admin-klijent-cancel-button {
+    background-color: #6c757d; /* Siva */
+    color: white;
+}
+
+.admin-klijent-cancel-button:hover {
+    background-color: #5a6268;
+}
+
+
+/* Lista klijenata */
+.admin-klijent-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.admin-klijent-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 15px; /* Dodat padding za bolji izgled */
+}
+
+.admin-klijent-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-klijent-details h3 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.admin-klijent-details p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.admin-klijent-details p strong {
+    color: #333;
+}
+
+/* Admin akcije za klijenta */
+.admin-klijent-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end; 
+}
+
+.admin-klijent-edit-button,
+.admin-klijent-delete-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-klijent-edit-button {
+    background-color: #ffc107; /* Žuta */
+}
+
+.admin-klijent-edit-button:hover {
+    background-color: #e0a800;
+}
+
+.admin-klijent-delete-button {
+    background-color: #dc3545; /* Crvena */
+}
+
+.admin-klijent-delete-button:hover {
+    background-color: #c82333;
+}
+
+/* Responsivnost */
+@media (max-width: 768px) {
+    .admin-klijent-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .admin-klijent-header-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .admin-klijent-back-button,
+    .admin-klijent-add-button {
+        width: 100%;
+    }
+
+    .admin-klijent-form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-klijent-submit-button,
+    .admin-klijent-cancel-button {
+        width: 100%;
+    }
+
+    .admin-klijent-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-klijent-edit-button,
+    .admin-klijent-delete-button {
+        width: 100%;
+    }
+}
+
+/* Stilovi za greške */
+.admin-klijent-error-message {
+    color: #dc3545;
+    text-align: center;
+    font-size: 1.1em;
+    padding: 20px;
+    border: 1px solid #dc3545;
+    background-color: #f8d7da;
+    border-radius: 5px;
+    margin-top: 20px;
+}

@@ -1,0 +1,74 @@
+.home-page-container {
+  min-height: 100vh;
+  background-image: url('../../assets/background_image_sorrento.png'); /* Adjust path as needed */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Start content from the top */
+  color: white; /* For text readability against the background */
+  position: relative;
+}
+
+.navbar {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for readability */
+  padding: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  position: fixed; /* Keep navbar at the top */
+  top: 0;
+  z-index: 1000; /* Ensure it's above other content */
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px; /* Space between navigation items */
+}
+
+.nav-list button, .nav-link-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.1em;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 5px;
+  text-decoration: none; /* Crucial: removes the underline from links */
+  display: inline-block; /* Allows padding and consistent sizing */
+  text-align: center; /* Ensures text is centered if Link width varies */
+}
+
+.nav-list button:hover, .nav-link-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-list button.active {
+  background-color: #007bff; /* Highlight active button */
+  font-weight: bold;
+}
+
+.content-section {
+  flex-grow: 1; /* Allows it to take up available space */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 80px; /* Offset for fixed navbar */
+  width: 100%;
+}
+
+.form-container {
+  background-color: rgba(0, 0, 0, 0.7); /* Darker, semi-transparent background for forms */
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 400px;
+}

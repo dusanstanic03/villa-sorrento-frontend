@@ -1,0 +1,78 @@
+.auth-form {
+  display: flex;
+  flex-direction: column;
+ 
+}
+
+.auth-form h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  color: #ccc; /* Light grey for labels */
+  margin-bottom: 5px;
+  font-size: 0.9em;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+  padding: 10px;
+  border: 1px solid #555; /* Slightly darker border */
+  border-radius: 5px;
+  background-color: #333; /* Dark background for input fields */
+  color: white; /* White text within inputs */
+  font-size: 1em;
+}
+
+.auth-form input[type="text"]:focus,
+.auth-form input[type="password"]:focus {
+  outline: none;
+  border-color: #007bff; /* Blue focus border */
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3); /* Blue shadow on focus */
+}
+
+.auth-form button[type="submit"] {
+  background-color: #007bff; /* Blue button */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1em;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.auth-form button[type="submit"]:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* My additions, adapted to your style */
+.error-message {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px; /* Spacing below the message */
+  font-size: 0.9em;
+  text-align: center;
+  background-color: #721c24; /* Dark red background for error */
+  color: #f8d7da; /* Light red text */
+  border: 1px solid #f5c6cb; /* Light red border */
+}
+
+.success-message {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px; /* Spacing below the message */
+  font-size: 0.9em;
+  text-align: center;
+  background-color: #155724; /* Dark green background for success */
+  color: #d4edda; /* Light green text */
+  border: 1px solid #c3e6cb; /* Light green border */
+}

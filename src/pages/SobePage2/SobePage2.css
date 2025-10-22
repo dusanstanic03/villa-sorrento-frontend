@@ -1,0 +1,122 @@
+/* src/pages/SobePage2/SobePage2.css */
+.sobe-page2-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.sobe-page2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.sobe-page2-header h1 {
+  color: #333;
+  margin: 0;
+  font-size: 2.2em;
+}
+
+.back-button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #0056b3;
+}
+
+.room-list2 {
+  display: grid;
+  /* Option B: Automatic columns, each at least 300px wide, filling available space */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 25px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.room-list {
+  display: grid;
+  /* Option A: Fixed 3 columns, with each taking equal space */
+  grid-template-columns: 1fr 1fr 1fr; 
+  /* Or: grid-template-columns: repeat(3, 1fr); */
+  gap: 25px; /* Spacing between grid items */
+  padding: 0; /* Ensure no default padding is pushing content */
+  margin: 0; /* Ensure no default margin is pushing content */
+  list-style: none; /* If it accidentally becomes a list */
+}
+
+.room-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.room-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.room-details {
+  padding: 15px;
+}
+
+.room-details h3 {
+  color: #007bff;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.4em;
+}
+
+.room-details p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 0.95em;
+}
+
+.room-details p strong {
+  color: #333;
+}
+
+.available {
+  color: #28a745; /* Green */
+  font-weight: bold;
+}
+
+.unavailable {
+  color: #dc3545; /* Red */
+  font-weight: bold;
+}
+
+.error-message {
+  color: #dc3545;
+  text-align: center;
+  font-size: 1.1em;
+  padding: 20px;
+  border: 1px solid #dc3545;
+  background-color: #f8d7da;
+  border-radius: 5px;
+}
