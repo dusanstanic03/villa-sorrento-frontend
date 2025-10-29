@@ -1,9 +1,9 @@
-// src/pages/RezervacijeDashboard/RezervacijeDashboard.js
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import authUtils from '../../utils/authUtils';
-import './RezervacijeDashboard.css'; // Still using the same CSS file
+import './RezervacijeDashboard.css'; 
 
 function RezervacijeDashboard() {
   const [reservations, setReservations] = useState([]);
@@ -76,16 +76,16 @@ function RezervacijeDashboard() {
   return (
     <div className="admin-rezervacije-dashboard-container">
       <div className="admin-rezervacije-dashboard-header">
-        <h1>Admin Panel: Pregled Rezervacija</h1> {/* Changed title */}
+        <h1>Pregled Rezervacija</h1> 
         <div className="admin-rezervacije-header-buttons">
           <Link to="/admin-dashboard" className="admin-rezervacije-back-button">
             Nazad na Dashboard
           </Link>
-          {/* Removed "Dodaj Novu Rezervaciju" button */}
+          
         </div>
       </div>
 
-      {/* Removed the entire form section */}
+      
 
       <div className="admin-rezervacije-list">
         {reservations.length > 0 ? (
@@ -100,7 +100,7 @@ function RezervacijeDashboard() {
                     <p>Stavke: {reservation.stavkeRezervacije.length}</p>
                 )}
                 <div className="admin-rezervacije-actions">
-                  {/* Removed "Izmeni" button */}
+                  
                   <button onClick={() => handleDeleteReservation(reservation.idRezervacija)} className="admin-rezervacije-delete-button">
                     Obriši
                   </button>

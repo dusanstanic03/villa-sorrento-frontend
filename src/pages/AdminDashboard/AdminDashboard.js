@@ -55,24 +55,21 @@ function AdminDashboard() {
             <Link to="/admin-dashboard/sobe" className="dashboard-card-link"> {/* Dodali smo klasu za stilizovanje linka */}
             <div className="dashboard-card">
                 <h2>Upravljanje sobama</h2>
-                {/* Uklonjen <p> tag */}
-                {/* Uklonjen <Link> dugme */}
+                
             </div>
             </Link>
 
             <Link to="/admin-dashboard/klijenti" className="dashboard-card-link">
             <div className="dashboard-card">
                 <h2>Upravljanje klijentima</h2>
-                {/* Uklonjen <p> tag */}
-                {/* Uklonjen <Link> dugme */}
+                
             </div>
             </Link>
 
             <Link to="/admin-dashboard/rezervacije" className="dashboard-card-link">
             <div className="dashboard-card">
                 <h2>Upravljanje rezervacijama</h2>
-                {/* Uklonjen <p> tag */}
-                {/* Uklonjen <Link> dugme */}
+                
             </div>
             </Link>
 

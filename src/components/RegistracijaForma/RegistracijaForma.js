@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import '../AuthForm.css'; // Create this CSS file
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import '../AuthForm.css'; 
+import { useNavigate } from 'react-router-dom'; 
 
 function RegistracijaForma() {
   const [username, setUsername] = useState('');
@@ -9,12 +9,12 @@ function RegistracijaForma() {
   const [brojTelefona, setBrojTelefona] = useState('');
   const [error, setError] = useState(''); // State for error messages
   const [success, setSuccess] = useState(''); // State for success messages
-  const navigate = useNavigate(); // Initialize useNavigate hook
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(''); // Clear previous errors
-    setSuccess(''); // Clear previous success messages
+    setSuccess(''); 
 
     const registrationData = {
       username,
@@ -24,7 +24,7 @@ function RegistracijaForma() {
     };
 
     try {
-      const response = await fetch('http://localhost:8080/api/users/register', { // Adjust URL if needed
+      const response = await fetch('http://localhost:8080/api/users/register', { 
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

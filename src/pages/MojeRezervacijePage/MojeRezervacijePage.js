@@ -13,7 +13,7 @@ function MojeRezervacijePage() {
   const navigate = useNavigate();
 
   const API_REZERVACIJE_URL = 'http://localhost:8080/api/rezervacije';
-  const API_SOBE_URL = 'http://localhost:8080/api/sobe'; // New API endpoint for rooms
+  const API_SOBE_URL = 'http://localhost:8080/api/sobe'; 
 
   useEffect(() => {
     const user = authUtils.getCurrentUser();

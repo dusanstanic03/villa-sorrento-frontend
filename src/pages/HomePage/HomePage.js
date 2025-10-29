@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import './HomePage.css'; // We'll create this CSS file next
-import LoginForm from '../../components/LoginForma/LoginForma'; // We'll create this component soon
-import RegistrationForm from '../../components/RegistracijaForma/RegistracijaForma'; // We'll create this soon
-import AdminLoginForm from '../../components/AdminLoginForma/AdminLoginForma'; // We'll create this soon
+import './HomePage.css'; 
+import LoginForm from '../../components/LoginForma/LoginForma'; 
+import RegistrationForm from '../../components/RegistracijaForma/RegistracijaForma'; 
+import AdminLoginForm from '../../components/AdminLoginForma/AdminLoginForma'; 
 
 function HomePage() {
   const [activeForm, setActiveForm] = useState('login'); // 'login', 'register', 'adminLogin'

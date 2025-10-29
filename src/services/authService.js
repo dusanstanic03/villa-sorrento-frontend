@@ -9,8 +9,7 @@ const login = async (username, password, expectedUloga) => {
       username,
       password,
     });
-    // Assuming your backend returns user data upon successful login
-    // and potentially a token in the future.
+    
     if (response.data) {
       const userData = response.data;
       if (userData.uloga !== expectedUloga) {
@@ -19,7 +18,7 @@ const login = async (username, password, expectedUloga) => {
       throw new Error(`Ovo nije forma za prijavu ${userData.uloga}a.`);
       }
       // Store user data (e.g., in localStorage or context)
-      // For now, let's just log it and store it in localStorage
+      
       localStorage.setItem('user', JSON.stringify(response.data));
     }
     return response.data;
@@ -40,7 +39,7 @@ const login = async (username, password, expectedUloga) => {
   }
 };
 
-// Function for client registration (we'll implement this later)
+
 const register = async (userData) => {
   try {
     const response = await axios.post(`${API_BASE_URL}/register`, userData);
@@ -54,7 +53,7 @@ const register = async (userData) => {
 // Function to log out (clear user data)
 const logout = () => {
   localStorage.removeItem('user');
-  // You might want to invalidate session on backend here too
+  
 };
 
 const authService = {

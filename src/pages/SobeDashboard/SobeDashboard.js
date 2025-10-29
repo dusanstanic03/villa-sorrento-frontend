@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import authUtils from '../../utils/authUtils';
-import './SobaDashboard.css'; // Uverite se da importujete ovaj CSS!
+import './SobaDashboard.css'; 
 
 function SobaDashboard() {
   const [rooms, setRooms] = useState([]);
@@ -123,32 +123,32 @@ function SobaDashboard() {
     });
   };
 
-  if (loading) return <div className="admin-soba-dashboard-container">Učitavanje soba...</div>; /* PREFIKSOVANO */
+  if (loading) return <div className="admin-soba-dashboard-container">Učitavanje soba...</div>; 
   if (!currentUser) return null; 
 
   if (error) {
-    return <div className="admin-soba-dashboard-container admin-soba-error-message">{error}</div>; /* PREFIKSOVANO */
+    return <div className="admin-soba-dashboard-container admin-soba-error-message">{error}</div>; 
   }
 
   return (
-    <div className="admin-soba-dashboard-container"> {/* PREFIKSOVANO */}
-      <div className="admin-soba-dashboard-header"> {/* PREFIKSOVANO */}
+    <div className="admin-soba-dashboard-container"> 
+      <div className="admin-soba-dashboard-header"> 
         <h1>Upravljanje sobama</h1>
-        <div className="admin-soba-header-buttons"> {/* PREFIKSOVANO */}
-          <Link to="/admin-dashboard" className="admin-soba-back-button"> {/* PREFIKSOVANO */}
+        <div className="admin-soba-header-buttons"> 
+          <Link to="/admin-dashboard" className="admin-soba-back-button"> 
             Nazad na Dashboard
           </Link>
-          <button onClick={handleAddRoomClick} className="admin-soba-add-room-button"> {/* PREFIKSOVANO */}
+          <button onClick={handleAddRoomClick} className="admin-soba-add-room-button"> 
             Dodaj Novu Sobu
           </button>
         </div>
       </div>
 
       {showForm && (
-        <div className="admin-soba-form-container"> {/* PREFIKSOVANO */}
+        <div className="admin-soba-form-container"> 
           <h2>{currentRoom ? 'Izmeni Sobu' : 'Dodaj Novu Sobu'}</h2>
           <form onSubmit={handleFormSubmit}>
-            <div className="admin-soba-form-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group"> 
               <label htmlFor="opis">Opis:</label>
               <input
                 type="text"
@@ -159,7 +159,7 @@ function SobaDashboard() {
                 required
               />
             </div>
-            <div className="admin-soba-form-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group"> 
               <label htmlFor="cena">Cena:</label>
               <input
                 type="number"
@@ -172,7 +172,7 @@ function SobaDashboard() {
                 step="0.01"
               />
             </div>
-            <div className="admin-soba-form-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group"> 
               <label htmlFor="jedinicaMere">Jedinica mere:</label>
               <input
                 type="text"
@@ -183,7 +183,7 @@ function SobaDashboard() {
                 required
               />
             </div>
-            <div className="admin-soba-form-group admin-soba-checkbox-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group admin-soba-checkbox-group"> 
               <input
                 type="checkbox"
                 id="dostupna"
@@ -193,7 +193,7 @@ function SobaDashboard() {
               />
               <label htmlFor="dostupna">Dostupna:</label>
             </div>
-            <div className="admin-soba-form-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group"> 
               <label htmlFor="tipSobe">Tip sobe:</label>
               <input
                 type="text"
@@ -204,7 +204,7 @@ function SobaDashboard() {
                 required
               />
             </div>
-            <div className="admin-soba-form-group"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-group"> 
               <label htmlFor="slikaUrl">URL Slike:</label>
               <input
                 type="text"
@@ -215,8 +215,8 @@ function SobaDashboard() {
                 required
               />
             </div>
-            <div className="admin-soba-form-actions"> {/* PREFIKSOVANO */}
-              <button type="submit" className="admin-soba-submit-button"> {/* PREFIKSOVANO */}
+            <div className="admin-soba-form-actions"> 
+              <button type="submit" className="admin-soba-submit-button"> 
                 {currentRoom ? 'Sačuvaj Izmene' : 'Kreiraj Sobu'}
               </button>
               <button type="button" onClick={() => setShowForm(false)} className="admin-soba-cancel-button"> {/* PREFIKSOVANO */}
@@ -228,23 +228,23 @@ function SobaDashboard() {
       )}
 
       {!showForm && (
-        <div className="admin-soba-list"> {/* PREFIKSOVANO */}
+        <div className="admin-soba-list"> 
           {rooms.length > 0 ? (
             rooms.map((room) => (
-              <div key={room.idSoba} className="admin-soba-card"> {/* PREFIKSOVANO */}
+              <div key={room.idSoba} className="admin-soba-card"> 
                 <img 
                   src={`http://localhost:8080/${room.slikaUrl}`} 
                   alt={`${room.opis}`} 
-                  className="admin-soba-image"  /* PREFIKSOVANO */
+                  className="admin-soba-image"  
                 />
-                <div className="admin-soba-details"> {/* PREFIKSOVANO */}
+                <div className="admin-soba-details"> 
                   <h3>{room.opis}</h3>
                   <p><strong>Tip sobe:</strong> {room.tipSobe}</p>
                   <p><strong>Cena:</strong> {room.cena}€ {room.jedinicaMere}</p>
                   <p className={room.dostupna ? 'admin-soba-available' : 'admin-soba-unavailable'}> {/* PREFIKSOVANO */}
                     <strong>Status:</strong> {room.dostupna ? 'Dostupna' : 'Nedostupna'}
                   </p>
-                  <div className="admin-soba-actions"> {/* PREFIKSOVANO */}
+                  <div className="admin-soba-actions"> 
                     <button onClick={() => handleEditRoom(room)} className="admin-soba-edit-button"> {/* PREFIKSOVANO */}
                       Izmeni
                     </button>

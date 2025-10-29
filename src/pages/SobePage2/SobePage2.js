@@ -1,8 +1,8 @@
-// src/pages/SobePage2/SobePage2.js
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import './SobePage2.css'; // Create this CSS file for styling
+import './SobePage2.css'; 
 
 function SobePage2() {
   const [sobe, setSobe] = useState([]);
@@ -12,7 +12,7 @@ function SobePage2() {
   useEffect(() => {
     const fetchSobe = async () => {
       try {
-        const response = await axios.get('http://localhost:8080/api/sobe'); // Adjust port if necessary
+        const response = await axios.get('http://localhost:8080/api/sobe'); 
         setSobe(response.data);
       } catch (err) {
         setError('Failed to fetch rooms. Please try again later.');

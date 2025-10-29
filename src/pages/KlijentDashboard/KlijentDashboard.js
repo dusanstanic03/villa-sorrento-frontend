@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import authUtils from '../../utils/authUtils';
-import './KlijentDashboard.css'; // Dodaj poseban CSS za admin klijent dashboard
+import './KlijentDashboard.css'; 
 
 function KlijentDashboard() {
   const [users, setUsers] = useState([]);
@@ -197,7 +197,7 @@ function KlijentDashboard() {
                 required
               >
                 <option value="klijent">Klijent</option>
-                {/* <option value="admin">Admin</option> Removed as we are managing clients only here */}
+                
               </select>
             </div>
             <div className="admin-klijent-form-group">

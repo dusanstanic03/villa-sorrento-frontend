@@ -11,7 +11,7 @@ function LoginForma() {
   const navigate = useNavigate();
 
 
-  // Definišemo očekivanu ulogu za ovu formu
+  
   
 
   const handleSubmit = async (e) => {
@@ -26,11 +26,10 @@ function LoginForma() {
         console.log('Login successful:', userData);
         setMessage('Uspešna prijava! Dobrodošli, ' + userData.username + '.');
 
-        // You might want to redirect the user to a dashboard or rooms page
-        // For now, let's just navigate to the homepage, but you'd likely go elsewhere.
-        navigate('/sobe'); // Or navigate('/dashboard'); after creating a dashboard route
+        
+        navigate('/sobe'); 
         window.location.reload(); // A simple way to trigger a re-render and check auth status
-                                // In a real app, you'd use context for cleaner state updates.
+                                
 
       } catch (error) {
       // authService.js sada vraća već formatiranu grešku, pa je direktno koristimo
