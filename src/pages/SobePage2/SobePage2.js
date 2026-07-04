@@ -50,7 +50,7 @@ function SobePage2() {
               />
               <div className="room-details">
                 <h3>{soba.opis}</h3>
-                <p><strong>Tip:</strong> {soba.tipSobe}</p>
+                <p><strong>Tip:</strong> {soba.tipSobeNaziv || 'Nije definisan'}</p>
                 <p><strong>Cena:</strong> {soba.cena}€ {soba.jedinicaMere}</p>
                 <p className={soba.dostupna ? 'available' : 'unavailable'}>
                   <strong>Status:</strong> {soba.dostupna ? 'Dostupna' : 'Nedostupna'}

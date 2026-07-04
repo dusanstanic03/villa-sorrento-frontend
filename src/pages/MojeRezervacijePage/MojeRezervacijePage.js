@@ -138,6 +138,16 @@ function MojeRezervacijePage() {
                           </span>
                           <span className="stavka-iznos">{stavka.iznos.toFixed(2)}€</span>
                         </div>
+                        {stavka.gosti && stavka.gosti.length > 0 && (
+                          <div className="stavka-info">
+                            <span>Gosti: {stavka.gosti.map((gost) => `${gost.ime} ${gost.prezime}`).join(', ')}</span>
+                          </div>
+                        )}
+                        {stavka.usluge && stavka.usluge.length > 0 && (
+                          <div className="stavka-info">
+                            <span>Usluge: {stavka.usluge.map((usluga) => usluga.naziv).join(', ')}</span>
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

@@ -15,10 +15,18 @@ function SobePage() {
   const [selectedDates, setSelectedDates] = useState({});
   const [currentUser, setCurrentUser] = useState(null);
   const [roomAvailability, setRoomAvailability] = useState({});
+  // Cuva samo goste dodate tokom trenutnog kreiranja rezervacije.
+  const [gosti, setGosti] = useState([]);
+  const [usluge, setUsluge] = useState([]);
+  const [selectedGuestIds, setSelectedGuestIds] = useState({});
+  const [selectedServiceIds, setSelectedServiceIds] = useState({});
+  const [guestForms, setGuestForms] = useState({});
   const navigate = useNavigate();
 
   const API_SOBE_URL = 'http://localhost:8080/api/sobe';
   const API_REZERVACIJE_URL = 'http://localhost:8080/api/rezervacije';
+  const API_GOSTI_URL = 'http://localhost:8080/api/gosti';
+  const API_USLUGE_URL = 'http://localhost:8080/api/usluge';
 
   const getLocalDateString = (date) => {
     if (!date) return null;
@@ -26,6 +34,13 @@ function SobePage() {
     const month = (date.getMonth() + 1).toString().padStart(2, '0');
     const day = date.getDate().toString().padStart(2, '0');
     return `${year}-${month}-${day}`;
+  };
+
+  const addDays = (date, days) => {
+    if (!date) return null;
+    const result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
   };
 
   useEffect(() => {
@@ -40,11 +55,15 @@ function SobePage() {
 
     const fetchRooms = async () => {
       try {
-        const response = await axios.get(API_SOBE_URL);
-        setRooms(response.data);
+        const [roomsResponse, uslugeResponse] = await Promise.all([
+          axios.get(API_SOBE_URL),
+          axios.get(`${API_USLUGE_URL}/aktivne`),
+        ]);
+        setRooms(roomsResponse.data);
+        setUsluge(uslugeResponse.data);
       } catch (err) {
-        setError("Failed to fetch rooms. Please try again later.");
-        console.error("Error fetching rooms:", err);
+        setError("Failed to fetch reservation data. Please try again later.");
+        console.error("Error fetching reservation data:", err);
       } finally {
         setLoading(false);
       }
@@ -69,10 +88,76 @@ function SobePage() {
     }));
   };
 
+  const handleGuestSelection = (roomId, gostId, checked) => {
+    setSelectedGuestIds(prev => {
+      const currentIds = prev[roomId] || [];
+      return {
+        ...prev,
+        [roomId]: checked
+          ? Array.from(new Set([...currentIds, gostId]))
+          : currentIds.filter(id => id !== gostId)
+      };
+    });
+  };
+
+  const handleServiceSelection = (roomId, uslugaId, checked) => {
+    setSelectedServiceIds(prev => {
+      const currentIds = prev[roomId] || [];
+      return {
+        ...prev,
+        [roomId]: checked
+          ? Array.from(new Set([...currentIds, uslugaId]))
+          : currentIds.filter(id => id !== uslugaId)
+      };
+    });
+  };
+
+  const handleGuestFormChange = (roomId, field, value) => {
+    setGuestForms(prev => ({
+      ...prev,
+      [roomId]: {
+        ime: '',
+        prezime: '',
+        brojIsprave: '',
+        brojTelefona: '',
+        ...prev[roomId],
+        [field]: value,
+      }
+    }));
+  };
+
+  const createGuestForRoom = async (roomId) => {
+    const form = guestForms[roomId];
+    if (!form || !form.ime || !form.prezime || !form.brojIsprave || !form.brojTelefona) {
+      alert('Molimo unesite sve podatke za gosta.');
+      return;
+    }
+
+    try {
+      const response = await axios.post(API_GOSTI_URL, form);
+      const savedGuest = response.data;
+      setGosti(prev => {
+        if (prev.some(gost => gost.idGost === savedGuest.idGost)) {
+          return prev;
+        }
+        return [...prev, savedGuest];
+      });
+      handleGuestSelection(roomId, savedGuest.idGost, true);
+      setGuestForms(prev => ({
+        ...prev,
+        [roomId]: { ime: '', prezime: '', brojIsprave: '', brojTelefona: '' }
+      }));
+      alert('Gost je dodat i izabran za stavku rezervacije.');
+    } catch (err) {
+      console.error('Error creating guest:', err.response ? err.response.data : err.message);
+      alert(`Greška pri kreiranju gosta: ${err.response?.data?.message || err.message}`);
+    }
+  };
+
   const checkRoomAvailability = async (roomId, startDate, endDate) => {
     try {
-      const formattedStartDate = startDate.toISOString().split('T')[0];
-      const formattedEndDate = endDate.toISOString().split('T')[0];
+      const formattedStartDate = getLocalDateString(startDate);
+      const formattedEndDate = getLocalDateString(endDate);
       
       const response = await axios.get(`${API_SOBE_URL}/pretrazi-dostupne`, {
         params: {
@@ -126,6 +211,13 @@ function SobePage() {
 
     const newStartDate = getLocalDateString(dates.startDate);
     const newEndDate = getLocalDateString(dates.endDate);
+    const roomGuestIds = selectedGuestIds[room.idSoba] || [];
+    const roomServiceIds = selectedServiceIds[room.idSoba] || [];
+
+    if (roomGuestIds.length === 0) {
+      alert('Molimo izaberite ili dodajte bar jednog gosta za ovu stavku rezervacije.');
+      return;
+    }
 
     // Check if the same room with overlapping dates is already in the cart
     const duplicateInCart = reservationCart.some(item => 
@@ -146,7 +238,10 @@ function SobePage() {
       return;
     }
     
-    const itemPrice = numberOfNights * room.cena;
+    const selectedServices = usluge.filter(usluga => roomServiceIds.includes(usluga.idUsluga));
+    const servicesPrice = selectedServices.reduce((total, usluga) => total + usluga.cena, 0);
+    const itemPrice = numberOfNights * room.cena + servicesPrice;
+    const selectedGuests = gosti.filter(gost => roomGuestIds.includes(gost.idGost));
 
     const newItem = {
       sobaId: room.idSoba,
@@ -154,6 +249,10 @@ function SobePage() {
       datumOd: newStartDate,
       datumDo: newEndDate,
       iznos: itemPrice,
+      gostIds: roomGuestIds,
+      uslugaIds: roomServiceIds,
+      gosti: selectedGuests,
+      usluge: selectedServices,
     };
 
     setReservationCart(prev => [...prev, newItem]);
@@ -190,6 +289,8 @@ function SobePage() {
         sobaId: item.sobaId,
         datumOd: item.datumOd,
         datumDo: item.datumDo,
+        gostIds: item.gostIds,
+        uslugaIds: item.uslugaIds,
       }));
       
       const reservationResponse = await axios.post(`${API_REZERVACIJE_URL}/${currentUser.idUser}`, reservationCreationPayload);
@@ -247,6 +348,9 @@ function SobePage() {
             const dates = selectedDates[room.idSoba];
             const availability = roomAvailability[room.idSoba];
             const showAvailabilityStatus = dates?.startDate && dates?.endDate && availability !== undefined;
+            const guestForm = guestForms[room.idSoba] || { ime: '', prezime: '', brojIsprave: '', brojTelefona: '' };
+            const roomGuestIds = selectedGuestIds[room.idSoba] || [];
+            const roomServiceIds = selectedServiceIds[room.idSoba] || [];
             
             return (
               <div key={room.idSoba} className="room-card">
@@ -257,7 +361,7 @@ function SobePage() {
                 />
                 <div className="room-details">
                   <h3>{room.opis}</h3>
-                  <p><strong>Tip sobe:</strong> {room.tipSobe}</p>
+                  <p><strong>Tip sobe:</strong> {room.tipSobeNaziv || 'Nije definisan'}</p>
                   <p><strong>Cena:</strong> {room.cena}€ {room.jedinicaMere}</p>
                   <p className={room.dostupna ? 'available' : 'unavailable'}>
                     <strong>Status:</strong> {room.dostupna ? 'Dostupna' : 'Nedostupna'}
@@ -295,12 +399,83 @@ function SobePage() {
                       selectsEnd
                       startDate={selectedDates[room.idSoba]?.startDate}
                       endDate={selectedDates[room.idSoba]?.endDate}
-                      minDate={selectedDates[room.idSoba]?.startDate || new Date()}
+                      minDate={selectedDates[room.idSoba]?.startDate ? addDays(selectedDates[room.idSoba].startDate, 1) : new Date()}
                       dateFormat="dd/MM/yyyy"
                       placeholderText="Izaberite datum odlaska"
                       className="date-picker-input"
                     />
                   </div>
+
+                  <div className="reservation-options-section">
+                    <strong>Gosti:</strong>
+                    {gosti.length > 0 ? (
+                      <div className="reservation-checkbox-list">
+                        {gosti.map((gost) => (
+                          <label key={gost.idGost} className="reservation-checkbox-item">
+                            <input
+                              type="checkbox"
+                              checked={roomGuestIds.includes(gost.idGost)}
+                              onChange={(e) => handleGuestSelection(room.idSoba, gost.idGost, e.target.checked)}
+                            />
+                            {gost.ime} {gost.prezime} ({gost.brojIsprave})
+                          </label>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>Nema unetih gostiju.</p>
+                    )}
+
+                    <div className="guest-inline-form">
+                      <input
+                        type="text"
+                        placeholder="Ime"
+                        value={guestForm.ime}
+                        onChange={(e) => handleGuestFormChange(room.idSoba, 'ime', e.target.value)}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Prezime"
+                        value={guestForm.prezime}
+                        onChange={(e) => handleGuestFormChange(room.idSoba, 'prezime', e.target.value)}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Broj isprave"
+                        value={guestForm.brojIsprave}
+                        onChange={(e) => handleGuestFormChange(room.idSoba, 'brojIsprave', e.target.value)}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Broj telefona"
+                        value={guestForm.brojTelefona}
+                        onChange={(e) => handleGuestFormChange(room.idSoba, 'brojTelefona', e.target.value)}
+                      />
+                      <button type="button" onClick={() => createGuestForRoom(room.idSoba)} className="add-guest-button">
+                        Dodaj gosta
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="reservation-options-section">
+                    <strong>Dodatne usluge:</strong>
+                    {usluge.length > 0 ? (
+                      <div className="reservation-checkbox-list">
+                        {usluge.map((usluga) => (
+                          <label key={usluga.idUsluga} className="reservation-checkbox-item">
+                            <input
+                              type="checkbox"
+                              checked={roomServiceIds.includes(usluga.idUsluga)}
+                              onChange={(e) => handleServiceSelection(room.idSoba, usluga.idUsluga, e.target.checked)}
+                            />
+                            {usluga.naziv} ({usluga.cena.toFixed(2)}€)
+                          </label>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>Nema aktivnih dodatnih usluga.</p>
+                    )}
+                  </div>
+
                   <button 
                     onClick={() => addToReservation(room)} 
                     className="rezervisi-button"
@@ -326,7 +501,17 @@ function SobePage() {
             <ul>
               {reservationCart.map((item, index) => (
                 <li key={index}>
-                  {item.opisSobe} ({item.datumOd} to {item.datumDo}) - {item.iznos.toFixed(2)}€
+                  <span>
+                    {item.opisSobe} ({item.datumOd} to {item.datumDo}) - {item.iznos.toFixed(2)}€
+                    <br />
+                    <small>Gosti: {item.gosti.map(gost => `${gost.ime} ${gost.prezime}`).join(', ')}</small>
+                    {item.usluge.length > 0 && (
+                      <>
+                        <br />
+                        <small>Usluge: {item.usluge.map(usluga => usluga.naziv).join(', ')}</small>
+                      </>
+                    )}
+                  </span>
                   <button onClick={() => removeFromReservation(index)} className="remove-from-cart-button">
                     Ukloni
                   </button>

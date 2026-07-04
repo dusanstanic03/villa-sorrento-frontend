@@ -103,7 +103,8 @@
 }
 
 .admin-soba-form-group input[type="text"],
-.admin-soba-form-group input[type="number"] {
+.admin-soba-form-group input[type="number"],
+.admin-soba-form-group select {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 5px;

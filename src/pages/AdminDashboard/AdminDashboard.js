@@ -73,6 +73,20 @@ function AdminDashboard() {
             </div>
             </Link>
 
+            <Link to="/admin-dashboard/tipovi-soba" className="dashboard-card-link">
+            <div className="dashboard-card">
+                <h2>Upravljanje tipovima soba</h2>
+
+            </div>
+            </Link>
+
+            <Link to="/admin-dashboard/usluge" className="dashboard-card-link">
+            <div className="dashboard-card">
+                <h2>Upravljanje uslugama</h2>
+
+            </div>
+            </Link>
+
   
 
           

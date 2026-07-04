@@ -9,6 +9,8 @@ import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import SobaDashboard from './pages/SobeDashboard/SobeDashboard';
 import KlijentDashboard from './pages/KlijentDashboard/KlijentDashboard';
 import RezervacijeDashboard from './pages/RezervacijeDashboard/RezervacijeDashboard';
+import TipoviSobaDashboard from './pages/TipoviSobaDashboard/TipoviSobaDashboard';
+import UslugeDashboard from './pages/UslugeDashboard/UslugeDashboard';
 function App() {
   return (
     <Router>
@@ -22,7 +24,9 @@ function App() {
           <Route path="/admin-dashboard/sobe" element={<SobaDashboard />} />
            <Route path="/admin-dashboard/klijenti" element={<KlijentDashboard />} />
            <Route path="/admin-dashboard/rezervacije" element={<RezervacijeDashboard />} />
-          
+           <Route path="/admin-dashboard/tipovi-soba" element={<TipoviSobaDashboard />} />
+           <Route path="/admin-dashboard/usluge" element={<UslugeDashboard />} />
+
         </Routes>
       </div>
     </Router>

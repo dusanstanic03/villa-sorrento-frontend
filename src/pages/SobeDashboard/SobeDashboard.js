@@ -6,6 +6,7 @@ import './SobaDashboard.css';
 
 function SobaDashboard() {
   const [rooms, setRooms] = useState([]);
+  const [tipoviSoba, setTipoviSoba] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
@@ -19,11 +20,12 @@ function SobaDashboard() {
     cena: '',
     jedinicaMere: 'po danu', // Defaultna vrednost
     dostupna: true, // Defaultna vrednost
-    tipSobe: '',
+    tipSobeId: '',
     slikaUrl: '',
   });
 
   const API_SOBE_URL = 'http://localhost:8080/api/sobe';
+  const API_TIPOVI_SOBA_URL = 'http://localhost:8080/api/tipovi-soba';
 
   useEffect(() => {
     const user = authUtils.getCurrentUser();
@@ -36,6 +38,7 @@ function SobaDashboard() {
     
     setCurrentUser(user);
     fetchRooms();
+    fetchTipoviSoba();
   }, [navigate]);
 
   const fetchRooms = async () => {
@@ -50,6 +53,16 @@ function SobaDashboard() {
     }
   };
 
+  const fetchTipoviSoba = async () => {
+    try {
+      const response = await axios.get(API_TIPOVI_SOBA_URL);
+      setTipoviSoba(response.data);
+    } catch (err) {
+      setError("Failed to fetch room types. Please try again later.");
+      console.error("Error fetching room types:", err);
+    }
+  };
+
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
@@ -61,11 +74,16 @@ function SobaDashboard() {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
+      const payload = {
+        ...formData,
+        tipSobeId: Number(formData.tipSobeId),
+      };
+
       if (currentRoom) {
-        await axios.put(`${API_SOBE_URL}/${currentRoom.idSoba}`, formData);
+        await axios.put(`${API_SOBE_URL}/${currentRoom.idSoba}`, payload);
         alert('Soba uspešno ažurirana!');
       } else {
-        await axios.post(API_SOBE_URL, formData);
+        await axios.post(API_SOBE_URL, payload);
         alert('Soba uspešno kreirana!');
       }
       setShowForm(false);
@@ -100,7 +118,7 @@ function SobaDashboard() {
       cena: room.cena,
       jedinicaMere: room.jedinicaMere,
       dostupna: room.dostupna,
-      tipSobe: room.tipSobe,
+      tipSobeId: room.tipSobeId || '',
       slikaUrl: room.slikaUrl,
     });
     setShowForm(true);
@@ -118,7 +136,7 @@ function SobaDashboard() {
       cena: '',
       jedinicaMere: 'noc',
       dostupna: true,
-      tipSobe: '',
+      tipSobeId: '',
       slikaUrl: '',
     });
   };
@@ -194,15 +212,21 @@ function SobaDashboard() {
               <label htmlFor="dostupna">Dostupna:</label>
             </div>
             <div className="admin-soba-form-group"> 
-              <label htmlFor="tipSobe">Tip sobe:</label>
-              <input
-                type="text"
-                id="tipSobe"
-                name="tipSobe"
-                value={formData.tipSobe}
+              <label htmlFor="tipSobeId">Tip sobe:</label>
+              <select
+                id="tipSobeId"
+                name="tipSobeId"
+                value={formData.tipSobeId}
                 onChange={handleInputChange}
                 required
-              />
+              >
+                <option value="">Izaberite tip sobe</option>
+                {tipoviSoba.map((tip) => (
+                  <option key={tip.idTipSobe} value={tip.idTipSobe}>
+                    {tip.naziv} ({tip.kapacitet})
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="admin-soba-form-group"> 
               <label htmlFor="slikaUrl">URL Slike:</label>
@@ -239,7 +263,7 @@ function SobaDashboard() {
                 />
                 <div className="admin-soba-details"> 
                   <h3>{room.opis}</h3>
-                  <p><strong>Tip sobe:</strong> {room.tipSobe}</p>
+                  <p><strong>Tip sobe:</strong> {room.tipSobeNaziv || 'Nije definisan'}</p>
                   <p><strong>Cena:</strong> {room.cena}€ {room.jedinicaMere}</p>
                   <p className={room.dostupna ? 'admin-soba-available' : 'admin-soba-unavailable'}> {/* PREFIKSOVANO */}
                     <strong>Status:</strong> {room.dostupna ? 'Dostupna' : 'Nedostupna'}
